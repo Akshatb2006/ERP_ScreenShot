@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+sqlalchemy
+alembic
+python-multipart
+requests
+openai
+numpy
+python-dotenv
+pillow
+tenacity
+sentence-transformers
+easyocr

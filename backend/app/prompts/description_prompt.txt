@@ -1,0 +1,7 @@
+Analyze the text extracted from the screenshot and the visual layout.
+Generate a comprehensive description of this Oracle ERP screen.
+Include:
+- Module Name
+- Page Title
+- User Actions available
+- Business Purpose

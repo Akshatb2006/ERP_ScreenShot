@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oracle ERP Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Oracle ERP Intelligence</h1>
+            </div>
+            <p class="subtitle">Upload a screenshot to identify module, page, and context.</p>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="process">🔍 Process Screenshot</button>
+            <button class="tab-btn" data-tab="templates">📚 Templates</button>
+            <button class="tab-btn" data-tab="history">📊 History</button>
+        </nav>
+
+        <main>
+            <section class="tab-content active" id="tab-process">
+                <div class="upload-section" id="upload-zone">
+                    <input type="file" id="file-input" accept="image/png, image/jpeg" hidden>
+                    <div class="upload-content">
+                        <div class="icon-cloud">☁️</div>
+                        <h3>Drop your screenshot here</h3>
+                        <p>or <span class="browse-link">browse files</span></p>
+                        <p class="file-types">Supports PNG, JPG</p>
+                    </div>
+                </div>
+
+                <div class="loading-state hidden" id="loading-state">
+                    <div class="spinner"></div>
+                    <p>Analyzing screenshot...</p>
+                </div>
+
+                <div class="results-section hidden" id="results-section">
+                    <div class="image-preview-card">
+                        <h3>Uploaded Screen</h3>
+                        <div class="image-container">
+                            <img id="preview-image" src="" alt="Uploaded Screenshot">
+                        </div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <div class="card-header">
+                            <h3>Analysis Result</h3>
+                            <span class="match-badge hidden" id="match-badge">Match Found</span>
+                        </div>
+
+                        <div class="result-content" id="result-content">
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" id="upload-new-btn">↻ Upload New Screenshot</button>
+                            <button class="btn btn-secondary" id="view-json-btn">{ } View JSON</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal hidden" id="json-modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Raw JSON Response</h3>
+                            <button class="close-btn" id="close-modal">&times;</button>
+                        </div>
+                        <pre class="json-view" id="json-content"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tab-content hidden" id="tab-templates">
+                <div class="templates-header">
+                    <h2>Template Library</h2>
+                    <div class="template-stats" id="template-stats"></div>
+                </div>
+
+                <div class="add-template-card">
+                    <h3>➕ Add New Template</h3>
+                    <form id="add-template-form" class="template-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Screenshot</label>
+                                <input type="file" id="template-file" accept="image/png, image/jpeg" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Module</label>
+                                <select id="template-module" required>
+                                    <option value="">Select Module</option>
+                                    <option value="Financials">Financials</option>
+                                    <option value="Procurement">Procurement</option>
+                                    <option value="HCM">HCM</option>
+                                    <option value="SCM">SCM</option>
+                                    <option value="Projects">Projects</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Page Name</label>
+                                <input type="text" id="template-page-name" placeholder="e.g., Create Invoice" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Purpose</label>
+                                <input type="text" id="template-purpose" placeholder="What does this page do?">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Template</button>
+                    </form>
+                </div>
+
+                <div class="template-list" id="template-list">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading templates...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tab-content hidden" id="tab-history">
+                <div class="history-header">
+                    <h2>Processing History</h2>
+                    <div class="history-stats" id="history-stats"></div>
+                </div>
+
+                <div class="history-list" id="history-list">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading history...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
